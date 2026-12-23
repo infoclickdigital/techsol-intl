@@ -17,6 +17,38 @@ interface Service {
 
 const STATIC_SERVICES: Service[] = [
   {
+    id: 'service-turnkey-food-factory-setup',
+    title: 'Turnkey Food Factory Setup',
+    description: 'End-to-end plant layout design, DPR feasibility, workflow optimization, DFTQC hygiene zoning, and commissioning across Nepal.',
+    icon_name: 'Factory',
+    details: 'From CAD floor blueprints and NEA 3-phase load planning to mechanical erection and trial commissioning, Techsol International manages complete factory setup across Biratnagar, Birgunj, Bhairahawa, Nepalgunj, Pokhara, and Kathmandu Valley.',
+    image_url: 'https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/turnkey-food-factory-setup_ow6qq5.webp'
+  },
+  {
+    id: 'service-food-processing-industry-setup',
+    title: 'Food Processing Industry Setup & Automation',
+    description: 'Automated bakery, beverage, dairy, snack, and instant noodle production lines with PLC/SCADA orchestration.',
+    icon_name: 'Zap',
+    details: 'Engineered with food-grade SUS304/SUS316 stainless-steel contact surfaces, automated filling, CIP cleaning loops, and surge-protected Siemens/Omron PLC panels.',
+    image_url: 'https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/food-processing-automation_ylefzn.webp'
+  },
+  {
+    id: 'service-grain-processing-industry-setup',
+    title: 'Grain Processing Industry Setup',
+    description: 'Multi-TPH automated rice mills, wheat flour/Atta mills, dal/pulse mills, optical color sorters, and corrugated steel grain silos.',
+    icon_name: 'Settings',
+    details: 'Designed for high head-rice recovery, consistent flour extraction rates, and 99.98% CCD optical sorting purity across Nepal’s grain belts.',
+    image_url: 'https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/grain-processing-industry-setup_guwxwn.webp'
+  },
+  {
+    id: 'service-food-flavour-formulation-support',
+    title: 'Food Flavour Formulation & Technical Support',
+    description: 'On-site food technologist trials and heat-stable or freeze-thaw-stable custom flavour blends across Nepal.',
+    icon_name: 'Cpu',
+    details: 'We calibrate dosages directly on your ovens, pasteurizers, fryers, and seasoning drums for bakery, beverage, dairy, and snack SKU consistency.',
+    image_url: 'https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/food-flavour-formulation-support_uwt6sf.webp'
+  },
+  {
     id: 'service-sorting',
     title: 'Smart Optical Sorting Calibration',
     description: 'Our team provides high-chromic CCD optical sorting installation and precision calibration, ensuring 99.98% purity.',

@@ -268,10 +268,10 @@ export async function initDb(): Promise<void> {
         ('social_facebook', 'https://facebook.com/techsol.international'),
         ('social_instagram', 'https://instagram.com/techsol.international'),
         ('social_linkedin', 'https://linkedin.com/company/techsol-international'),
-        ('contact_address', 'Biratnagar-5, Morang'),
+        ('contact_address', 'Biratnagar-5, Morang, Nepal'),
         ('contact_phone', '9851218867'),
         ('contact_email', 'contact@techsol.com.np'),
-        ('contact_industrial_centers', 'Biratnagar, Birjung and Kathmandu')
+        ('contact_industrial_centers', 'Biratnagar, Birgunj, Bhairahawa, Nepalgunj, Pokhara & Kathmandu Valley')
       `;
     } else {
       // Ensure specific keys exist even if some are already there
@@ -287,10 +287,10 @@ export async function initDb(): Promise<void> {
         { k: 'social_facebook', v: 'https://facebook.com/techsol.international' },
         { k: 'social_instagram', v: 'https://instagram.com/techsol.international' },
         { k: 'social_linkedin', v: 'https://linkedin.com/company/techsol-international' },
-        { k: 'contact_address', v: 'Biratnagar-5, Morang' },
+        { k: 'contact_address', v: 'Biratnagar-5, Morang, Nepal' },
         { k: 'contact_phone', v: '9851218867' },
         { k: 'contact_email', v: 'contact@techsol.com.np' },
-        { k: 'contact_industrial_centers', v: 'Biratnagar, Birjung and Kathmandu' }
+        { k: 'contact_industrial_centers', v: 'Biratnagar, Birgunj, Bhairahawa, Nepalgunj, Pokhara & Kathmandu Valley' }
       ];
       for (const item of keysToEnsure) {
         await sql`
@@ -312,9 +312,9 @@ export async function initDb(): Promise<void> {
 
     // Seed and synchronize CMS configuration values with new food/flavour branding
     const essentialCmsItems = [
-      { key: 'home_hero_title', value: "Nepal's Trusted Partner for Food Flavours & Industry Solutions" },
-      { key: 'home_hero_subtitle', value: "We supply premium food flavours, functional ingredients, and machine consulting services to food manufacturers across Nepal — helping you create products that people love, at every scale." },
-      { key: 'home_hero_description', value: "Flavour Your World. Fuel Your Industry." },
+      { key: 'home_hero_title', value: "Food Flavours, Turnkey Food Factory & Grain Processing Setup in Nepal" },
+      { key: 'home_hero_subtitle', value: "Nepal's trusted wholesale food flavours supplier, food processing machinery partner, and turnkey rice, flour & dal mill plant consultant serving 125+ manufacturing partners nationwide." },
+      { key: 'home_hero_description', value: "Est. 2014 · Biratnagar-5 HQ · ISO 9001:2015 Standards" },
       { key: 'home_spice_tech_badge', value: "Who We Are" },
       { key: 'home_spice_tech_title', value: "Your Complete Flavour & Food Solutions Partner in Nepal" },
       { key: 'home_spice_tech_description', value: "Techsol International was founded with a single purpose — to bridge the gap between world-class food ingredient technology and Nepal's growing food and beverage manufacturing industry.\n\nBased in Nepal, we are a dedicated supplier of premium food flavours, functional ingredients, and spice solutions. Beyond products, we also provide machine consulting services to help food manufacturers set up, optimize, and scale their production lines with confidence.\n\nWe believe great food starts with great ingredients. Whether you're a small artisan bakery or a large industrial food processor, Techsol International brings you the right flavours, the right expertise, and the right support — so you can focus on what matters most: making exceptional products." },
@@ -324,7 +324,7 @@ export async function initDb(): Promise<void> {
       { key: 'home_about_image_url', value: 'https://images.unsplash.com/photo-1596540033229-a9821ebd058d?auto=format&fit=crop&q=80&w=650' },
       { key: 'about_hero_title', value: "Our Heritage & Vision" },
       { key: 'about_hero_subtitle', value: "Partnering with Nepal's food manufacturers to elevate taste, lock in premium quality, and consult on production excellence." },
-      { key: 'about_story', value: "Techsol International was established with a singular vision: to support Nepal's food and agro-industrial sector with high-quality ingredients, premium food flavours, and expert machine consulting services. Since 2011, we have grown to become a dedicated supplier of premium food flavours, functional ingredients, namkeen spice seasonings, and bakery solutions. We partner closely with local manufacturers from our bases in Tinkune, Kathmandu, helping scale production lines and formulate delicious, consumer-loved products." },
+      { key: 'about_story', value: "Techsol International (est. 2014) is Nepal's trusted turnkey industrial food factory consultant, grain processing machinery supplier, and wholesale food flavour distributor serving 125+ manufacturing partners across Biratnagar, Birgunj, Bhairahawa, Nepalgunj, Pokhara, and Kathmandu Valley. Headquartered in Biratnagar-5, Morang, we deliver food-grade flavours, functional ingredients, namkeen spice seasonings, automated milling machinery, and ISO 9001:2015 compliant plant engineering across Nepal." },
       { key: 'about_mission', value: "To empower Nepal's food industry with premium flavour solutions and expert consultation, enabling manufacturers to deliver consistent, high-quality products that delight consumers." },
       { key: 'about_vision', value: "To be Nepal's most trusted and innovative food flavour and ingredient partner — setting the standard for quality, reliability, and industry support." },
       { key: 'home_industry_title_1', value: 'Bakery & Confectionery' },
@@ -340,12 +340,12 @@ export async function initDb(): Promise<void> {
       { key: 'about_cert_1_desc', value: 'Certified for handling multi-TPH heavy milling erections.' },
       { key: 'about_cert_2_title', value: 'ISO 9001:2015 Standards' },
       { key: 'about_cert_2_desc', value: 'All CCD cameras and air manifolds compliant with global safety.' },
-      { key: 'home_slider_image_1', value: 'https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&q=80&w=1200' },
-      { key: 'home_slider_image_2', value: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=1200' },
-      { key: 'home_slider_image_3', value: 'https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&q=80&w=1200' },
-      { key: 'home_slider_image_4', value: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=1200' },
-      { key: 'home_slider_image_5', value: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200' },
-      { key: 'home_about_section_image', value: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=800' },
+      { key: 'home_slider_image_1', value: 'https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/turnkey-food-factory-setup_ow6qq5.webp' },
+      { key: 'home_slider_image_2', value: 'https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/food-processing-automation_ylefzn.webp' },
+      { key: 'home_slider_image_3', value: 'https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/grain-processing-industry-setup_guwxwn.webp' },
+      { key: 'home_slider_image_4', value: 'https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/snacks-noodles-namkeen-seasonings_sexv1y.webp' },
+      { key: 'home_slider_image_5', value: 'https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996068/packaging-turnkey-processing-lines_vbcwff.webp' },
+      { key: 'home_about_section_image', value: 'https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/turnkey-food-factory-setup_ow6qq5.webp' },
       { key: 'home_about_section_heading', value: 'Your Premier Partner in Food Flavour & Production Science' },
       { key: 'home_about_section_text', value: 'Techsol International bridges the gap between premium global ingredient science and Nepal\'s burgeoning food manufacturing industry. Operating from Koteshwor-Tinkune in Kathmandu, we supply high-grade food flavours, compound seasonings, and specialized recipe formulations to major confectionery, beverage, dairy, and snack brands across Nepal.' },
       { key: 'home_about_section_subtext', value: 'Beyond world-class ingredients, we provide professional mechanical and plant engineering consulting. From automated optical sorting setups to turnkey flour mills and liquid packaging lines, we help local food processors optimize layouts, reduce overheads, and scale output cleanly.' },
@@ -450,8 +450,8 @@ export async function initDb(): Promise<void> {
     if (blogs.length === 0) {
       await sql`
         INSERT INTO techsol_blogs (id, title, excerpt, content, category, date, author, read_time, image_url) VALUES 
-        ('optical-sorting-nepal', 'The Economics of Smart Optical Sorting in Nepal’s Agribusinesses', 'Manual seed sorting and secondary winnowing represent hefty labor bills across agricultural processing sectors. This research provides a thorough analysis of color sorter ROI and contaminant safety limits in local rice, lentil, and bean mills.', 'Food processing in Nepal is transitioning at an incredible pace. Traditional manual sorting of grains like rice, lentils, and black beans often suffers from high rates of error and severe biological containment issues. By implementing modern high-speed photoelectric optical CCD sorting arrays, Nepalese millers can achieve 99.98% purity. This post explains the capital expenditure of setting up an AeroSort system in industrial hotspots like Bhairahawa and Nepalgunj, demonstrating a rapid 14-month full payback period driven by labor optimization and market-premium quality grading.', 'Milling Technology', 'June 01, 2026', 'Er. R. K. Shrestha (Senior Plant Engineer)', '6 min read', 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600'),
-        ('decentralized-wheat-milling', 'Decentralized Wheat Flour Milling: Scalability for Rural Municipalities', 'Establishing smaller 2 TPH wheat flour plants in central agricultural clusters reduces secondary freight charges across hill terrains. This guide reviews roller config models designed to grind high-quality Atta and Maida flour in co-op mills.', 'Transportation costs across Nepal’s challenging hilly topography represents up to 35% of the overall retail price of refined flour. Establishing smaller, localized milling clusters close to harvesting regions can revolutionize rural food security. This engineering paper outlines the layout of decentralized 2 TPH to 5 TPH wheat milling plants, showing how compact pneumatic roller assemblies can grind high-quality local wheat into fine Chakki Atta, Maida, and Sooji without requiring massive infrastructure footprints.', 'Factory Layouts', 'May 14, 2026', 'Abhushit Chaudhary (Project Lead)', '5 min read', 'https://images.unsplash.com/photo-1574169208507-84376144848b?auto=format&fit=crop&q=80&w=600'),
+        ('optical-sorting-nepal', 'The Economics of Smart Optical Sorting in Nepal’s Agribusinesses', 'Manual seed sorting and secondary winnowing represent hefty labor bills across agricultural processing sectors. This research provides a thorough analysis of color sorter ROI and contaminant safety limits in local rice, lentil, and bean mills.', 'Food processing in Nepal is transitioning at an incredible pace. Traditional manual sorting of grains like rice, lentils, and black beans often suffers from high rates of error and severe biological containment issues. By implementing modern high-speed photoelectric optical CCD sorting arrays, Nepalese millers can achieve 99.98% purity. This post explains the capital expenditure of setting up an AeroSort system in industrial hotspots like Bhairahawa and Nepalgunj, demonstrating a rapid 14-month full payback period driven by labor optimization and market-premium quality grading.', 'Milling Technology', 'June 01, 2026', 'Anup Khadka (Senior Plant Engineer)', '6 min read', 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600'),
+        ('decentralized-wheat-milling', 'Decentralized Wheat Flour Milling: Scalability for Rural Municipalities', 'Establishing smaller 2 TPH wheat flour plants in central agricultural clusters reduces secondary freight charges across hill terrains. This guide reviews roller config models designed to grind high-quality Atta and Maida flour in co-op mills.', 'Transportation costs across Nepal’s challenging hilly topography represents up to 35% of the overall retail price of refined flour. Establishing smaller, localized milling clusters close to harvesting regions can revolutionize rural food security. This engineering paper outlines the layout of decentralized 2 TPH to 5 TPH wheat milling plants, showing how compact pneumatic roller assemblies can grind high-quality local wheat into fine Chakki Atta, Maida, and Sooji without requiring massive infrastructure footprints.', 'Factory Layouts', 'May 14, 2026', 'Akash Tiwari (Project Lead)', '5 min read', 'https://images.unsplash.com/photo-1574169208507-84376144848b?auto=format&fit=crop&q=80&w=600'),
         ('industrial-plc-logics', 'Implementing PLC Logic Boards in Food Processing Lines', 'A technical analysis detailing system integrations using SCADA systems. We review sensor networks, electric safety clamping loops, and remote panel control calibrations required to avoid high voltage power surges across Terai industrial estates.', 'Industrial power swings are an everyday operational reality for factories located in Nepalese industrial estates. This article explores proper electrical grounding and Siemens PLC integration schemas designed to safeguard modern mills. By monitoring input currents, automated cutoff contactors, and telemetry sensors via a central SCADA interface, factory supervisors can enjoy continuous operating loads and prevent catastrophic damage to expensive mechanical components.', 'Automation Logic', 'April 20, 2026', 'Dr. S. K. Upadhyaya (Automation Advisor)', '8 min read', 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=600')
       `;
     }
@@ -474,8 +474,8 @@ export async function initDb(): Promise<void> {
     if (team_members.length === 0) {
       await sql`
         INSERT INTO techsol_team (id, name, position, image_url) VALUES 
-        ('m1', 'Er. R. K. Shrestha', 'Senior Plant Designer & Co-founder', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200'),
-        ('m2', 'Abhushit Chaudhary', 'Corporate Project Director', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200')
+        ('m1', 'Anup Khadka', 'Senior Plant Designer & Co-founder', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200'),
+        ('m2', 'Akash Tiwari', 'Corporate Project Director', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200')
       `;
     }
 

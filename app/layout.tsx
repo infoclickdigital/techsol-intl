@@ -8,8 +8,9 @@ import Chatbot from "@/components/Chatbot";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
 import FooterHeadquarters from "@/components/FooterHeadquarters";
-import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin, Building, Globe, Shield } from "lucide-react";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
 import sql from "@/lib/db";
+import { SITE_URL, ENTITY_SUMMARY, GLOBAL_SCHEMA_GRAPH } from "@/lib/seo-data";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,43 +23,54 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://techsol.com.np"),
-  title: "Techsol International | Industrial Food Processing Machinery & Automation",
-  description: "Nepal's premium industrial partner for Smart CCD Optical Sorters, Turnkey Mills, Liquid Processing, and SCADA Automation consoles. Optimized with global ISO grade mechanics.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Techsol International | Food Flavours Suppliers & Turnkey Food Factory Setup Nepal",
+    template: "%s | Techsol International",
+  },
+  description:
+    "Techsol International (est. 2014) is Nepal's trusted wholesale food flavours supplier, turnkey food factory consultant, and grain processing machinery partner across Biratnagar, Birgunj, Bhairahawa, Nepalgunj, Pokhara & Kathmandu Valley.",
   keywords: [
-    "Color Sorter Nepal", 
-    "Rice Mill Machine Biratnagar", 
-    "Wheat Miller Kathmandu", 
-    "Liquid Packager Nepal", 
-    "SCADA automation Terai", 
-    "Techsol International Nepal",
-    "Food Flavours Nepal",
-    "Spice Seasoning Kathmandu"
+    "food flavours suppliers in Nepal",
+    "industrial food flavours Nepal",
+    "food ingredients Nepal",
+    "turnkey food factory setup in Nepal",
+    "food factory setup Nepal",
+    "food processing industry setup Nepal",
+    "food processing machinery Nepal",
+    "grain processing industry setup Nepal",
+    "rice mill plant setup Nepal",
+    "flour mill plant setup Nepal",
+    "dal mill plant setup Nepal",
+    "optical color sorter Nepal",
+    "Techsol International Biratnagar",
   ],
   alternates: {
-    canonical: "https://techsol.com.np",
+    canonical: SITE_URL,
   },
   openGraph: {
-    title: "Techsol International | Industrial Food Processing Machinery & Automation",
-    description: "Nepal's premium industrial partner for Smart CCD Optical Sorters, Turnkey Mills, Liquid Processing, and SCADA Automation consoles. Optimized with global ISO grade mechanics.",
-    url: "https://techsol.com.np",
+    title: "Techsol International | Food Flavours Suppliers & Turnkey Food Factory Setup Nepal",
+    description:
+      "Wholesale industrial food flavours, turnkey food factory setup, food processing machinery, and grain milling plants serving 125+ manufacturers across Nepal.",
+    url: SITE_URL,
     siteName: "Techsol International",
     images: [
       {
-        url: "/icon.jpg",
-        width: 512,
-        height: 512,
-        alt: "Techsol International Brand Icon",
+        url: "https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/turnkey-food-factory-setup_ow6qq5.webp",
+        width: 1200,
+        height: 800,
+        alt: "Techsol International Turnkey Food Factory Setup & Industrial Food Flavours Nepal",
       },
     ],
     locale: "en_NP",
     type: "website",
   },
   twitter: {
-    card: "summary",
-    title: "Techsol International | Industrial Food Processing Machinery & Automation",
-    description: "Nepal's premium industrial partner for Smart CCD Optical Sorters, Turnkey Mills, Liquid Processing, and SCADA Automation consoles. Optimized with global ISO grade mechanics.",
-    images: ["/icon.jpg"],
+    card: "summary_large_image",
+    title: "Techsol International | Food Flavours & Turnkey Food Factory Setup Nepal",
+    description:
+      "Wholesale food flavours, turnkey food factory setup, food processing machinery, and rice/flour/dal mill plants across Nepal.",
+    images: ["https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/turnkey-food-factory-setup_ow6qq5.webp"],
   },
   robots: {
     index: true,
@@ -87,10 +99,10 @@ export default async function RootLayout({
   let facebook = "https://facebook.com/techsol.international";
   let instagram = "https://instagram.com/techsol.international";
   let linkedin = "https://linkedin.com/company/techsol-international";
-  let address = "Biratnagar-5, Morang";
+  let address = "Biratnagar-5, Morang, Nepal";
   let phone = "9851218867";
   let email = "contact@techsol.com.np";
-  let industrialCenters = "Biratnagar, Birjung and Kathmandu";
+  let industrialCenters = "Biratnagar, Birgunj, Bhairahawa, Nepalgunj, Pokhara & Kathmandu Valley";
 
   const now = Date.now();
   if (serverCachedConfigs && (now - serverLastFetched < SERVER_CACHE_TTL)) {
@@ -130,6 +142,12 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} overflow-x-clip w-full`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(GLOBAL_SCHEMA_GRAPH) }}
+        />
+      </head>
       <body className="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans selection:bg-amber-500 selection:text-white overflow-x-clip w-full">
         
         {/* Responsive Navigation Navbar */}
@@ -154,7 +172,7 @@ export default async function RootLayout({
             <div className="md:col-span-4 space-y-5">
               <Logo size="lg" className="brightness-100 contrast-100 grayscale-0 invert-0" />
               <p className="text-xs text-slate-600 leading-relaxed font-sans max-w-sm">
-                Nepal’s preferred gateway for advanced optical photoelectric sortation plants, high-yield grain processing mills, liquid packaging, and central PLC logic orchestration. Fully integrated engineering workflows.
+                {ENTITY_SUMMARY}
               </p>
               
               {/* Social Media icons with minimum 44x44px touch targets */}
@@ -205,27 +223,27 @@ export default async function RootLayout({
                 </li>
                 <li>
                   <Link href="/about" className="hover:text-amber-600 hover:underline transition-colors py-1 block">
-                    &raquo; Corporate Structure (About)
+                    &raquo; About Techsol (Est. 2014)
                   </Link>
                 </li>
                 <li>
                   <Link href="/services" className="hover:text-amber-600 hover:underline transition-colors py-1 block">
-                    &raquo; Engineering Services
+                    &raquo; Turnkey Factory &amp; Mill Services
                   </Link>
                 </li>
                 <li>
                   <Link href="/products" className="hover:text-amber-600 hover:underline transition-colors py-1 block">
-                    &raquo; Industrial Machinery Catalog
+                    &raquo; Food Flavours &amp; Machinery Catalog
                   </Link>
                 </li>
                 <li>
                   <Link href="/blogs" className="hover:text-amber-600 hover:underline transition-colors py-1 block">
-                    &raquo; Tech Articles & Blogs
+                    &raquo; Industrial Insights &amp; Guides
                   </Link>
                 </li>
                 <li>
                   <Link href="/contact" className="hover:text-amber-600 hover:underline transition-colors py-1 block">
-                    &raquo; Contact Headquarters
+                    &raquo; Request Quote / Custom Samples
                   </Link>
                 </li>
               </ul>

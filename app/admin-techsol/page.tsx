@@ -2006,6 +2006,10 @@ export default function AdminPage() {
                       onChange={(e) => setB2bProductForm({ ...b2bProductForm, category: e.target.value })}
                       className="w-full border border-slate-200 bg-white px-4 py-2.5 text-xs rounded-none outline-none focus:border-amber-600 font-mono"
                     >
+                      <option value="Bakery & Confectionery">Bakery & Confectionery</option>
+                      <option value="Beverages & Cloudifiers">Beverages & Cloudifiers</option>
+                      <option value="Dairy & Ice Cream">Dairy & Ice Cream</option>
+                      <option value="Snacks & Namkeen">Snacks & Namkeen</option>
                       <option value="Seasoning & Spices">Seasoning & Spices</option>
                       <option value="Sweet Flavors">Sweet Flavors</option>
                       <option value="Savory Flavors">Savory Flavors</option>
@@ -2591,7 +2595,7 @@ export default function AdminPage() {
                     <label className="text-[10px] font-mono uppercase text-slate-400 block">Primary Author</label>
                     <input
                       type="text"
-                      placeholder="Er. R. K. Shrestha"
+                      placeholder="Anup Khadka"
                       value={blogForm.author}
                       onChange={(e) => setBlogForm({ ...blogForm, author: e.target.value })}
                       className="w-full border border-slate-200 px-4 py-2.5 text-xs rounded-none"

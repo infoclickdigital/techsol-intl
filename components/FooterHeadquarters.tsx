@@ -11,10 +11,10 @@ interface FooterHeadquartersProps {
 }
 
 export default function FooterHeadquarters({
-  initialAddress = "Biratnagar-5, Morang",
+  initialAddress = "Biratnagar-5, Morang, Nepal",
   initialPhone = "9851218867",
   initialEmail = "contact@techsol.com.np",
-  initialIndustrialCenters = "Biratnagar, Birjung and Kathmandu",
+  initialIndustrialCenters = "Biratnagar, Birgunj, Bhairahawa, Nepalgunj, Pokhara & Kathmandu Valley",
 }: FooterHeadquartersProps) {
   const [address, setAddress] = useState(initialAddress);
   const [phone, setPhone] = useState(initialPhone);

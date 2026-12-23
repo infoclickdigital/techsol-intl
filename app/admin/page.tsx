@@ -2274,7 +2274,7 @@ export default function AdminPage() {
                     <label className="text-[10px] font-mono uppercase text-slate-400 block">Primary Author</label>
                     <input
                       type="text"
-                      placeholder="Er. R. K. Shrestha"
+                      placeholder="Anup Khadka"
                       value={blogForm.author}
                       onChange={(e) => setBlogForm({ ...blogForm, author: e.target.value })}
                       className="w-full border border-slate-200 px-4 py-2.5 text-xs rounded-none"

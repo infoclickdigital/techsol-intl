@@ -24,7 +24,7 @@ export default function Header() {
     { href: '/about', label: 'About Us', icon: HelpCircle },
     { href: '/services', label: 'Services', icon: Hammer },
     { href: '/products', label: 'Products', icon: Cpu },
-    { href: '/blogs', label: 'Blogs', icon: Newspaper },
+    { href: '/blogs', label: 'Insights', icon: Newspaper },
     { href: '/contact', label: 'Contact Us', icon: MessageSquare },
   ];
 
@@ -46,7 +46,7 @@ export default function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-1 lg:gap-2 text-xs lg:text-sm font-semibold tracking-wide text-slate-800">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
             return (
               <Link 
                 key={link.href}
@@ -127,7 +127,7 @@ export default function Header() {
                   <div className="flex flex-col gap-2">
                     {navLinks.map((link, idx) => {
                       const Icon = link.icon;
-                      const isActive = pathname === link.href;
+                      const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
                       return (
                         <motion.div
                           key={link.href}
@@ -173,7 +173,7 @@ export default function Header() {
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22C55E]"></span>
                   </span>
                   <span className="text-xs text-slate-500 font-medium">
-                    Biratnagar & Kathmandu Support Active
+                    Biratnagar HQ &amp; Nationwide Support
                   </span>
                 </div>
               </div>
