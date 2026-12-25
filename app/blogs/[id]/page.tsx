@@ -77,7 +77,7 @@ export default async function SingleBlogPage({
       <div className="flex-1 bg-slate-50 py-8 sm:py-12 md:py-16 px-4 sm:px-8">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
         />
 
         <div className="max-w-4xl mx-auto space-y-6">
@@ -188,7 +188,7 @@ export default async function SingleBlogPage({
 
   return (
     <div className="flex-1 bg-slate-50 py-8 sm:py-12 md:py-16 px-4 sm:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dbSchema).replace(/</g, '\\u003c') }} />
       <div className="max-w-4xl mx-auto space-y-6">
         <Link href="/blogs" className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-slate-500 hover:text-slate-950">
           <ArrowLeft className="h-4 w-4" />

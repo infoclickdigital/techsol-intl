@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import Link from "next/link";
 import React from "react";
@@ -71,6 +72,11 @@ export const metadata: Metadata = {
     description:
       "Wholesale food flavours, turnkey food factory setup, food processing machinery, and rice/flour/dal mill plants across Nepal.",
     images: ["https://res.cloudinary.com/dzi8j5wjd/image/upload/v1797996070/turnkey-food-factory-setup_ow6qq5.webp"],
+  },
+  verification: {
+    google:
+      process.env.GSC_VERIFICATION_CODE ||
+      "Jfo9a08cAIhDNlbeRuCxRVpT4aMDM8LMW02aekQUx8k",
   },
   robots: {
     index: true,
@@ -145,9 +151,14 @@ export default async function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(GLOBAL_SCHEMA_GRAPH) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(GLOBAL_SCHEMA_GRAPH).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
+      {process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_GTM_ID && (
+        <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
+      )}
       <body className="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans selection:bg-amber-500 selection:text-white overflow-x-clip w-full">
         
         {/* Responsive Navigation Navbar */}

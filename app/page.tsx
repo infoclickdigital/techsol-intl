@@ -24,7 +24,7 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_PAGE_SCHEMA) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_PAGE_SCHEMA).replace(/</g, '\\u003c') }}
       />
       <HomeClient />
     </>
